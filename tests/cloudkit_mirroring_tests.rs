@@ -56,9 +56,6 @@ fn cloudkit_configuration_and_event_requests_round_trip_without_loading_stores(
         event_notification_names::CHANGED,
         "NSPersistentCloudKitContainerEventChangedNotification"
     );
-    assert_eq!(
-        event_user_info_keys::EVENT,
-        "NSPersistentCloudKitContainerEventUserInfoKey"
-    );
+    assert_eq!(event_user_info_keys::EVENT.as_str(), "event");
     Ok(())
 }

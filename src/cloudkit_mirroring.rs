@@ -355,8 +355,10 @@ pub mod event_notification_names {
 
 /// Core Data items for event user info keys.
 pub mod event_user_info_keys {
-    /// Mirrors `NSPersistentCloudKitContainerEventUserInfoKey`.
-    pub const EVENT: &str = "NSPersistentCloudKitContainerEventUserInfoKey";
+    crate::constants::native_string!(
+        /// Mirrors `NSPersistentCloudKitContainerEventUserInfoKey`.
+        EVENT = NSPersistentCloudKitContainerEventUserInfoKey
+    );
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
