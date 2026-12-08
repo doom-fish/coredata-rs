@@ -28,6 +28,14 @@ private let coreDataStringConstants: [String: String] = [
     "NSStoreUUIDKey": NSStoreUUIDKey,
     "NSStoreModelVersionHashesKey": NSStoreModelVersionHashesKey,
     "NSStoreModelVersionIdentifiersKey": NSStoreModelVersionIdentifiersKey,
+    "NSPersistentStoreOSCompatibility": NSPersistentStoreOSCompatibility,
+    "NSPersistentStoreConnectionPoolMaxSizeKey": NSPersistentStoreConnectionPoolMaxSizeKey,
+    "NSPersistentStoreModelVersionChecksumKey": {
+        if #available(macOS 15.0, *) {
+            return NSPersistentStoreModelVersionChecksumKey
+        }
+        return "NSStoreModelVersionChecksumKey"
+    }(),
     "NSDetailedErrorsKey": NSDetailedErrorsKey,
     "NSValidationObjectErrorKey": NSValidationObjectErrorKey,
     "NSValidationKeyErrorKey": NSValidationKeyErrorKey,

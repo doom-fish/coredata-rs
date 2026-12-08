@@ -175,12 +175,18 @@ pub mod persistent_store_metadata_keys {
         /// Mirrors `NSStoreModelVersionIdentifiersKey`.
         STORE_MODEL_VERSION_IDENTIFIERS = NSStoreModelVersionIdentifiersKey
     );
-    /// Mirrors `NSPersistentStoreOSCompatibility`.
-    pub const STORE_OS_COMPATIBILITY: &str = "NSPersistentStoreOSCompatibility";
-    /// Mirrors `NSPersistentStoreConnectionPoolMaxSizeKey`.
-    pub const STORE_CONNECTION_POOL_MAX_SIZE: &str = "NSPersistentStoreConnectionPoolMaxSizeKey";
-    /// Mirrors `NSPersistentStoreModelVersionChecksumKey`.
-    pub const STORE_MODEL_VERSION_CHECKSUM: &str = "NSPersistentStoreModelVersionChecksumKey";
+    native_string!(
+        /// Mirrors `NSPersistentStoreOSCompatibility`.
+        STORE_OS_COMPATIBILITY = NSPersistentStoreOSCompatibility
+    );
+    native_string!(
+        /// Mirrors `NSPersistentStoreConnectionPoolMaxSizeKey`.
+        STORE_CONNECTION_POOL_MAX_SIZE = NSPersistentStoreConnectionPoolMaxSizeKey
+    );
+    native_string!(
+        /// Mirrors `NSPersistentStoreModelVersionChecksumKey`.
+        STORE_MODEL_VERSION_CHECKSUM = NSPersistentStoreModelVersionChecksumKey
+    );
 }
 
 /// Core Data items for error user info keys.
