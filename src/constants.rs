@@ -1,46 +1,95 @@
 use crate::ffi;
 
+macro_rules! native_string {
+    ($(#[$attribute:meta])* $name:ident = $symbol:ident) => {
+        $(#[$attribute])*
+        pub static $name: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
+            let symbol = concat!(stringify!($symbol), "\0");
+            unsafe {
+                $crate::private::take_string($crate::ffi::cd_coredata_copy_string_constant(
+                    symbol.as_ptr().cast(),
+                ))
+            }
+            .expect(concat!("Core Data did not return ", stringify!($symbol)))
+        });
+    };
+}
+pub(crate) use native_string;
+
 /// Core Data items for context notification names.
 pub mod context_notification_names {
-    /// Mirrors `NSManagedObjectContextWillSaveNotification`.
-    pub const WILL_SAVE: &str = "NSManagedObjectContextWillSaveNotification";
-    /// Mirrors `NSManagedObjectContextDidSaveNotification`.
-    pub const DID_SAVE: &str = "NSManagedObjectContextDidSaveNotification";
-    /// Mirrors `NSManagedObjectContextObjectsDidChangeNotification`.
-    pub const OBJECTS_DID_CHANGE: &str = "NSManagedObjectContextObjectsDidChangeNotification";
-    /// Mirrors `NSManagedObjectContextDidSaveObjectIDsNotification`.
-    pub const DID_SAVE_OBJECT_IDS: &str = "NSManagedObjectContextDidSaveObjectIDsNotification";
-    /// Mirrors the corresponding Core Data constant.
-    pub const DID_MERGE_CHANGES_OBJECT_IDS: &str =
-        "NSManagedObjectContextDidMergeChangesObjectIDsNotification";
+    native_string!(
+        /// Mirrors `NSManagedObjectContextWillSaveNotification`.
+        WILL_SAVE = NSManagedObjectContextWillSaveNotification
+    );
+    native_string!(
+        /// Mirrors `NSManagedObjectContextDidSaveNotification`.
+        DID_SAVE = NSManagedObjectContextDidSaveNotification
+    );
+    native_string!(
+        /// Mirrors `NSManagedObjectContextObjectsDidChangeNotification`.
+        OBJECTS_DID_CHANGE = NSManagedObjectContextObjectsDidChangeNotification
+    );
+    native_string!(
+        /// Mirrors `NSManagedObjectContextDidSaveObjectIDsNotification`.
+        DID_SAVE_OBJECT_IDS = NSManagedObjectContextDidSaveObjectIDsNotification
+    );
+    native_string!(
+        /// Mirrors the corresponding Core Data constant.
+        DID_MERGE_CHANGES_OBJECT_IDS = NSManagedObjectContextDidMergeChangesObjectIDsNotification
+    );
 }
 
 /// Core Data items for context user info keys.
 pub mod context_user_info_keys {
-    /// Mirrors `NSInsertedObjectsKey`.
-    pub const INSERTED_OBJECTS: &str = "NSInsertedObjectsKey";
-    /// Mirrors `NSUpdatedObjectsKey`.
-    pub const UPDATED_OBJECTS: &str = "NSUpdatedObjectsKey";
-    /// Mirrors `NSDeletedObjectsKey`.
-    pub const DELETED_OBJECTS: &str = "NSDeletedObjectsKey";
-    /// Mirrors `NSRefreshedObjectsKey`.
-    pub const REFRESHED_OBJECTS: &str = "NSRefreshedObjectsKey";
-    /// Mirrors `NSInvalidatedObjectsKey`.
-    pub const INVALIDATED_OBJECTS: &str = "NSInvalidatedObjectsKey";
-    /// Mirrors `NSInvalidatedAllObjectsKey`.
-    pub const INVALIDATED_ALL_OBJECTS: &str = "NSInvalidatedAllObjectsKey";
-    /// Mirrors `NSInsertedObjectIDsKey`.
-    pub const INSERTED_OBJECT_IDS: &str = "NSInsertedObjectIDsKey";
-    /// Mirrors `NSUpdatedObjectIDsKey`.
-    pub const UPDATED_OBJECT_IDS: &str = "NSUpdatedObjectIDsKey";
-    /// Mirrors `NSDeletedObjectIDsKey`.
-    pub const DELETED_OBJECT_IDS: &str = "NSDeletedObjectIDsKey";
-    /// Mirrors `NSRefreshedObjectIDsKey`.
-    pub const REFRESHED_OBJECT_IDS: &str = "NSRefreshedObjectIDsKey";
-    /// Mirrors `NSInvalidatedObjectIDsKey`.
-    pub const INVALIDATED_OBJECT_IDS: &str = "NSInvalidatedObjectIDsKey";
-    /// Mirrors `NSManagedObjectContextQueryGenerationKey`.
-    pub const QUERY_GENERATION: &str = "NSManagedObjectContextQueryGenerationKey";
+    native_string!(
+        /// Mirrors `NSInsertedObjectsKey`.
+        INSERTED_OBJECTS = NSInsertedObjectsKey
+    );
+    native_string!(
+        /// Mirrors `NSUpdatedObjectsKey`.
+        UPDATED_OBJECTS = NSUpdatedObjectsKey
+    );
+    native_string!(
+        /// Mirrors `NSDeletedObjectsKey`.
+        DELETED_OBJECTS = NSDeletedObjectsKey
+    );
+    native_string!(
+        /// Mirrors `NSRefreshedObjectsKey`.
+        REFRESHED_OBJECTS = NSRefreshedObjectsKey
+    );
+    native_string!(
+        /// Mirrors `NSInvalidatedObjectsKey`.
+        INVALIDATED_OBJECTS = NSInvalidatedObjectsKey
+    );
+    native_string!(
+        /// Mirrors `NSInvalidatedAllObjectsKey`.
+        INVALIDATED_ALL_OBJECTS = NSInvalidatedAllObjectsKey
+    );
+    native_string!(
+        /// Mirrors `NSInsertedObjectIDsKey`.
+        INSERTED_OBJECT_IDS = NSInsertedObjectIDsKey
+    );
+    native_string!(
+        /// Mirrors `NSUpdatedObjectIDsKey`.
+        UPDATED_OBJECT_IDS = NSUpdatedObjectIDsKey
+    );
+    native_string!(
+        /// Mirrors `NSDeletedObjectIDsKey`.
+        DELETED_OBJECT_IDS = NSDeletedObjectIDsKey
+    );
+    native_string!(
+        /// Mirrors `NSRefreshedObjectIDsKey`.
+        REFRESHED_OBJECT_IDS = NSRefreshedObjectIDsKey
+    );
+    native_string!(
+        /// Mirrors `NSInvalidatedObjectIDsKey`.
+        INVALIDATED_OBJECT_IDS = NSInvalidatedObjectIDsKey
+    );
+    native_string!(
+        /// Mirrors `NSManagedObjectContextQueryGenerationKey`.
+        QUERY_GENERATION = NSManagedObjectContextQueryGenerationKey
+    );
 }
 
 /// Core Data items for persistent store notification names.
@@ -60,16 +109,26 @@ pub mod persistent_store_notification_names {
 
 /// Core Data items for persistent store user info keys.
 pub mod persistent_store_user_info_keys {
-    /// Mirrors `NSAddedPersistentStoresKey`.
-    pub const ADDED_PERSISTENT_STORES: &str = "NSAddedPersistentStoresKey";
-    /// Mirrors `NSRemovedPersistentStoresKey`.
-    pub const REMOVED_PERSISTENT_STORES: &str = "NSRemovedPersistentStoresKey";
-    /// Mirrors `NSUUIDChangedPersistentStoresKey`.
-    pub const UUID_CHANGED_PERSISTENT_STORES: &str = "NSUUIDChangedPersistentStoresKey";
-    /// Mirrors `NSPersistentStoreURLKey`.
-    pub const PERSISTENT_STORE_URL: &str = "NSPersistentStoreURLKey";
-    /// Mirrors `NSPersistentHistoryTokenKey`.
-    pub const PERSISTENT_HISTORY_TOKEN: &str = "NSPersistentHistoryTokenKey";
+    native_string!(
+        /// Mirrors `NSAddedPersistentStoresKey`.
+        ADDED_PERSISTENT_STORES = NSAddedPersistentStoresKey
+    );
+    native_string!(
+        /// Mirrors `NSRemovedPersistentStoresKey`.
+        REMOVED_PERSISTENT_STORES = NSRemovedPersistentStoresKey
+    );
+    native_string!(
+        /// Mirrors `NSUUIDChangedPersistentStoresKey`.
+        UUID_CHANGED_PERSISTENT_STORES = NSUUIDChangedPersistentStoresKey
+    );
+    native_string!(
+        /// Mirrors `NSPersistentStoreURLKey`.
+        PERSISTENT_STORE_URL = NSPersistentStoreURLKey
+    );
+    native_string!(
+        /// Mirrors `NSPersistentHistoryTokenKey`.
+        PERSISTENT_HISTORY_TOKEN = NSPersistentHistoryTokenKey
+    );
 }
 
 /// Core Data items for persistent store option keys.
@@ -100,14 +159,22 @@ pub mod persistent_store_option_keys {
 
 /// Core Data items for persistent store metadata keys.
 pub mod persistent_store_metadata_keys {
-    /// Mirrors `NSStoreTypeKey`.
-    pub const STORE_TYPE: &str = "NSStoreTypeKey";
-    /// Mirrors `NSStoreUUIDKey`.
-    pub const STORE_UUID: &str = "NSStoreUUIDKey";
-    /// Mirrors `NSStoreModelVersionHashesKey`.
-    pub const STORE_MODEL_VERSION_HASHES: &str = "NSStoreModelVersionHashesKey";
-    /// Mirrors `NSStoreModelVersionIdentifiersKey`.
-    pub const STORE_MODEL_VERSION_IDENTIFIERS: &str = "NSStoreModelVersionIdentifiersKey";
+    native_string!(
+        /// Mirrors `NSStoreTypeKey`.
+        STORE_TYPE = NSStoreTypeKey
+    );
+    native_string!(
+        /// Mirrors `NSStoreUUIDKey`.
+        STORE_UUID = NSStoreUUIDKey
+    );
+    native_string!(
+        /// Mirrors `NSStoreModelVersionHashesKey`.
+        STORE_MODEL_VERSION_HASHES = NSStoreModelVersionHashesKey
+    );
+    native_string!(
+        /// Mirrors `NSStoreModelVersionIdentifiersKey`.
+        STORE_MODEL_VERSION_IDENTIFIERS = NSStoreModelVersionIdentifiersKey
+    );
     /// Mirrors `NSPersistentStoreOSCompatibility`.
     pub const STORE_OS_COMPATIBILITY: &str = "NSPersistentStoreOSCompatibility";
     /// Mirrors `NSPersistentStoreConnectionPoolMaxSizeKey`.
@@ -118,22 +185,38 @@ pub mod persistent_store_metadata_keys {
 
 /// Core Data items for error user info keys.
 pub mod error_user_info_keys {
-    /// Mirrors `NSDetailedErrorsKey`.
-    pub const DETAILED_ERRORS: &str = "NSDetailedErrorsKey";
-    /// Mirrors `NSValidationObjectErrorKey`.
-    pub const VALIDATION_OBJECT: &str = "NSValidationObjectErrorKey";
-    /// Mirrors `NSValidationKeyErrorKey`.
-    pub const VALIDATION_KEY: &str = "NSValidationKeyErrorKey";
-    /// Mirrors `NSValidationPredicateErrorKey`.
-    pub const VALIDATION_PREDICATE: &str = "NSValidationPredicateErrorKey";
-    /// Mirrors `NSValidationValueErrorKey`.
-    pub const VALIDATION_VALUE: &str = "NSValidationValueErrorKey";
-    /// Mirrors `NSAffectedStoresErrorKey`.
-    pub const AFFECTED_STORES: &str = "NSAffectedStoresErrorKey";
-    /// Mirrors `NSAffectedObjectsErrorKey`.
-    pub const AFFECTED_OBJECTS: &str = "NSAffectedObjectsErrorKey";
-    /// Mirrors `NSPersistentStoreSaveConflictsErrorKey`.
-    pub const PERSISTENT_STORE_SAVE_CONFLICTS: &str = "NSPersistentStoreSaveConflictsErrorKey";
+    native_string!(
+        /// Mirrors `NSDetailedErrorsKey`.
+        DETAILED_ERRORS = NSDetailedErrorsKey
+    );
+    native_string!(
+        /// Mirrors `NSValidationObjectErrorKey`.
+        VALIDATION_OBJECT = NSValidationObjectErrorKey
+    );
+    native_string!(
+        /// Mirrors `NSValidationKeyErrorKey`.
+        VALIDATION_KEY = NSValidationKeyErrorKey
+    );
+    native_string!(
+        /// Mirrors `NSValidationPredicateErrorKey`.
+        VALIDATION_PREDICATE = NSValidationPredicateErrorKey
+    );
+    native_string!(
+        /// Mirrors `NSValidationValueErrorKey`.
+        VALIDATION_VALUE = NSValidationValueErrorKey
+    );
+    native_string!(
+        /// Mirrors `NSAffectedStoresErrorKey`.
+        AFFECTED_STORES = NSAffectedStoresErrorKey
+    );
+    native_string!(
+        /// Mirrors `NSAffectedObjectsErrorKey`.
+        AFFECTED_OBJECTS = NSAffectedObjectsErrorKey
+    );
+    native_string!(
+        /// Mirrors `NSPersistentStoreSaveConflictsErrorKey`.
+        PERSISTENT_STORE_SAVE_CONFLICTS = NSPersistentStoreSaveConflictsErrorKey
+    );
 }
 
 /// Core Data items for error domains.
