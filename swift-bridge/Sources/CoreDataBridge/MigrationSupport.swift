@@ -368,8 +368,8 @@ public typealias CDMigrationHandlerCallback = @convention(c) (
     UnsafeMutableRawPointer?
 ) -> UnsafeMutablePointer<CChar>?
 
-private let cdWillMigrateHandlerKey = UnsafeMutableRawPointer.allocate(byteCount: 1, alignment: 1)
-private let cdDidMigrateHandlerKey = UnsafeMutableRawPointer.allocate(byteCount: 1, alignment: 1)
+private nonisolated(unsafe) let cdWillMigrateHandlerKey = UnsafeMutableRawPointer.allocate(byteCount: 1, alignment: 1)
+private nonisolated(unsafe) let cdDidMigrateHandlerKey = UnsafeMutableRawPointer.allocate(byteCount: 1, alignment: 1)
 
 final class CDMigrationHandlerBox: NSObject {
     let token: UnsafeMutableRawPointer
@@ -443,21 +443,23 @@ public func cdCustomMigrationStageClearHandler(
     _ token: UnsafeMutableRawPointer?,
     _ outError: CDOutError
 ) -> Int32 {
-    cdStatus(outError) {
-        guard #available(macOS 14.0, *) else {
-            throw cdUnavailableFeatureError("NSCustomMigrationStage")
+    autoreleasepool {
+        cdStatus(outError) {
+            guard #available(macOS 14.0, *) else {
+                throw cdUnavailableFeatureError("NSCustomMigrationStage")
+            }
+            let stage: NSCustomMigrationStage = try cdArg(stagePtr, "custom migration stage")
+            let key = didMigrate != 0 ? cdDidMigrateHandlerKey : cdWillMigrateHandlerKey
+            guard let current = objc_getAssociatedObject(stage, key) as? CDMigrationHandlerBox, current.token == token else {
+                return
+            }
+            if didMigrate != 0 {
+                stage.didMigrateHandler = nil
+            } else {
+                stage.willMigrateHandler = nil
+            }
+            objc_setAssociatedObject(stage, key, nil, .OBJC_ASSOCIATION_RETAIN)
         }
-        let stage: NSCustomMigrationStage = try cdArg(stagePtr, "custom migration stage")
-        let key = didMigrate != 0 ? cdDidMigrateHandlerKey : cdWillMigrateHandlerKey
-        guard let current = objc_getAssociatedObject(stage, key) as? CDMigrationHandlerBox, current.token == token else {
-            return
-        }
-        if didMigrate != 0 {
-            stage.didMigrateHandler = nil
-        } else {
-            stage.willMigrateHandler = nil
-        }
-        objc_setAssociatedObject(stage, key, nil, .OBJC_ASSOCIATION_RETAIN)
     }
 }
 

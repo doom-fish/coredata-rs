@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-10
+
+### Fixed
+
+- Drain an `autoreleasepool` in `cd_custom_migration_stage_clear_handler` so cleared migration handlers release deterministically.
+- Synchronize `cdOnCoordinatorQueue` results with an `NSLock`-guarded box and annotate lock-protected globals and keys with `nonisolated(unsafe)`.
+
 ## [0.5.0] - 2026-12-09
 
 ### Changed

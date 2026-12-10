@@ -41,11 +41,22 @@ func cdRegisteredStoreType(_ storeType: UnsafePointer<CChar>?) throws -> String 
 
 let cdStoreLock = NSRecursiveLock()
 
+private final class CDCoordinatorOutcome<Value>: @unchecked Sendable {
+    let lock = NSLock()
+    var value: Result<Value, Error>?
+}
+
 func cdOnCoordinatorQueue<T>(_ coordinator: NSPersistentStoreCoordinator, _ body: () throws -> T) throws -> T {
-    var outcome: Result<T, Error>?
+    let box = CDCoordinatorOutcome<T>()
     coordinator.performAndWait {
-        outcome = Result { try body() }
+        let res = Result { try body() }
+        box.lock.lock()
+        box.value = res
+        box.lock.unlock()
     }
+    box.lock.lock()
+    let outcome = box.value
+    box.lock.unlock()
     guard let outcome else {
         throw cdBridgeNSError(code: CDR_FAILURE, message: "The persistent store coordinator did not run the block")
     }

@@ -205,7 +205,7 @@ public func cdAsynchronousFetchResultGetFinalResultCount(
     }
 }
 
-private let cdSaveChangesBoxesKey = UnsafeMutableRawPointer.allocate(byteCount: 1, alignment: 1)
+private nonisolated(unsafe) let cdSaveChangesBoxesKey = UnsafeMutableRawPointer.allocate(byteCount: 1, alignment: 1)
 
 final class CDSaveChangesBoxes: NSObject {
     let inserted: [CDManagedObjectBox]

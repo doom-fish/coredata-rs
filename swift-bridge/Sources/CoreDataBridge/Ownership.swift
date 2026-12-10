@@ -3,9 +3,9 @@ import CoreDataObjCBridge
 import Foundation
 import ObjectiveC
 
-private let cdDestinationEntityNameKey = UnsafeMutableRawPointer.allocate(byteCount: 1, alignment: 1)
-private let cdInverseRelationshipNameKey = UnsafeMutableRawPointer.allocate(byteCount: 1, alignment: 1)
-private let cdEventRequestSourceKey = UnsafeMutableRawPointer.allocate(byteCount: 1, alignment: 1)
+private nonisolated(unsafe) let cdDestinationEntityNameKey = UnsafeMutableRawPointer.allocate(byteCount: 1, alignment: 1)
+private nonisolated(unsafe) let cdInverseRelationshipNameKey = UnsafeMutableRawPointer.allocate(byteCount: 1, alignment: 1)
+private nonisolated(unsafe) let cdEventRequestSourceKey = UnsafeMutableRawPointer.allocate(byteCount: 1, alignment: 1)
 
 func cdDestinationEntityName(_ relationship: NSRelationshipDescription) -> String? {
     if let name = objc_getAssociatedObject(relationship, cdDestinationEntityNameKey) as? String {
@@ -180,7 +180,7 @@ func cdAddEntity(_ entity: NSEntityDescription, to model: NSManagedObjectModel) 
 }
 
 private let cdHandedOffModelsLock = NSLock()
-private var cdHandedOffModels: [NSManagedObjectModel] = []
+private nonisolated(unsafe) var cdHandedOffModels: [NSManagedObjectModel] = []
 
 func cdHandoffModel(_ model: NSManagedObjectModel) throws -> NSManagedObjectModel {
     let copy = try cdValidatedModelCopy(model)

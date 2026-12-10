@@ -19,7 +19,7 @@ let CDFRC_EVENT_DID_CHANGE_OBJECT: Int32 = 1
 let CDFRC_EVENT_DID_CHANGE_SECTION: Int32 = 2
 let CDFRC_EVENT_DID_CHANGE_CONTENT: Int32 = 3
 
-private let cdFetchedResultsDelegateKey = UnsafeMutableRawPointer.allocate(byteCount: 1, alignment: 1)
+private nonisolated(unsafe) let cdFetchedResultsDelegateKey = UnsafeMutableRawPointer.allocate(byteCount: 1, alignment: 1)
 
 final class CDFetchedResultsDelegate: NSObject, NSFetchedResultsControllerDelegate {
     let token: UnsafeMutableRawPointer
