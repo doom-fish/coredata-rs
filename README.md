@@ -24,7 +24,7 @@ after you set it.
 
 ```toml
 [dependencies]
-coredata = "0.4"
+coredata = "0.5"
 ```
 
 ## Concurrency
@@ -52,7 +52,7 @@ Enable the `async` feature to access the `async_api` module:
 
 ```toml
 [dependencies]
-coredata = { version = "0.4", features = ["async"] }
+coredata = { version = "0.5", features = ["async"] }
 ```
 
 The async API is **executor-agnostic** — it works with Tokio, async-std, smol, pollster, or any other `std::future::Future`-compatible runtime.
